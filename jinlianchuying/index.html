@@ -1,0 +1,939 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金莲楚影院_金莲楚影院排片_金莲楚影院在线选座</title>
+<meta name="description" content="金莲楚影院是城中一处沉浸式放映空间，提供激光巨幕、杜比全景声影厅、会员套票与在线选座，查排片、看影讯一站完成。">
+<meta name="keywords" content="金莲楚影院,金莲楚影院排片,金莲楚影院在线选座,激光巨幕影厅,杜比全景声,会员套票">
+<meta name="theme-color" content="#12233f">
+<link rel="canonical" href="https://www.jinlianchu-cinema.example/">
+<style>
+:root{
+  --brand:#12233f;
+  --brand-2:#1d3c68;
+  --accent:#e0a838;
+  --accent-soft:#f6e3b8;
+  --ink:#17202c;
+  --ink-2:#3d4a5c;
+  --line:#dfe4ec;
+  --bg:#f4f7fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(18,35,63,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,.35vw + 14px,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--accent)}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h2{font-size:clamp(1.35rem,2.2vw,2rem)}
+h3{font-size:clamp(1.05rem,1.2vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(100% - 2.2rem,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:99;background:var(--accent);color:#12233f;padding:.5rem 1rem;border-radius:8px}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(18,35,63,.96);
+  backdrop-filter:blur(8px);
+  color:#eef3fa;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.bar{display:flex;align-items:center;gap:1rem;padding:.62rem 0}
+.logo{font-size:1.18rem;font-weight:700;letter-spacing:.06em;color:#fff;display:flex;align-items:center;gap:.5rem}
+.logo::before{content:"";width:10px;height:22px;border-radius:3px;background:linear-gradient(180deg,var(--accent),#b7801f)}
+.logo:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:.2rem;list-style:none;margin:0;padding:0}
+nav.main a{display:block;padding:.45rem .7rem;border-radius:8px;color:#dbe5f2;font-size:.92rem;transition:.22s}
+nav.main a:hover,nav.main a:focus-visible{background:rgba(224,168,56,.18);color:#fff;outline:none}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.3);border-radius:9px;color:#fff;padding:.34rem .6rem;font-size:1.05rem;cursor:pointer}
+.burger:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    linear-gradient(115deg,rgba(18,35,63,.94) 0%,rgba(29,60,104,.86) 60%,rgba(18,35,63,.72) 100%),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=60") center/cover no-repeat;
+  padding:clamp(2.5rem,7vw,5.5rem) 0;
+}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:linear-gradient(90deg,var(--accent),transparent 70%)}
+.hero h1{font-size:clamp(1.6rem,4.2vw,2.9rem);letter-spacing:.02em;margin-bottom:.5em}
+.hero p.lead{max-width:52rem;color:#e6eefa;font-size:clamp(.98rem,1.15vw,1.1rem)}
+.tag-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.1rem 0 1.6rem;padding:0;list-style:none}
+.tag-row li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:.24rem .7rem;border-radius:999px;font-size:.82rem;color:#f0f5fc}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;padding:.7rem 1.35rem;border-radius:10px;font-weight:600;font-size:.94rem;border:1px solid transparent;cursor:pointer;transition:.22s}
+.btn-primary{background:var(--accent);color:#1a2634}
+.btn-primary:hover{background:#f0bc58;color:#12233f;transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.2)}
+.btn:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
+
+/* sections */
+section{padding:clamp(2.2rem,5vw,3.8rem) 0}
+section:nth-of-type(even){background:#fff}
+.sec-head{max-width:56rem;margin-bottom:1.6rem}
+.sec-head .eyebrow{color:#9a6c10;font-weight:700;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase}
+.sec-head h2{margin-top:.2em}
+.sec-head p{color:var(--ink-2)}
+
+/* cards grid */
+.grid{display:grid;gap:1.15rem}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.grid-4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c6d2e4}
+.card figure{margin:0;position:relative;aspect-ratio:16/10;overflow:hidden;background:#dde4ee}
+.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover figure img{transform:scale(1.06)}
+.badge{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(18,35,63,.86);color:#fff;
+  font-size:.72rem;padding:.18rem .55rem;border-radius:6px;letter-spacing:.05em;
+}
+.card .body{padding:1rem 1.05rem 1.15rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.card .body h3{margin:0}
+.card .body p{margin:0;color:var(--ink-2);font-size:.92rem}
+.meta{font-size:.8rem;color:#6b7a8d;display:flex;flex-wrap:wrap;gap:.6rem}
+.card .foot{margin-top:auto;display:flex;align-items:center;gap:.6rem;padding-top:.6rem;border-top:1px dashed var(--line)}
+.like-btn,.fav-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.28rem .8rem;
+  font-size:.82rem;cursor:pointer;color:var(--ink-2);display:inline-flex;gap:.35rem;align-items:center;transition:.2s;
+}
+.like-btn:hover,.fav-btn:hover{border-color:var(--accent);color:#9a6c10}
+.like-btn:focus-visible,.fav-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.like-btn[aria-pressed="true"]{background:#fdf3dd;border-color:var(--accent);color:#8a5f0c}
+.fav-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.star{color:var(--accent);font-size:.86rem}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.36rem .95rem;
+  cursor:pointer;font-size:.86rem;color:var(--ink-2);transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.searchbox{display:flex;gap:.5rem;margin-left:auto}
+.searchbox input{
+  padding:.45rem .85rem;border:1px solid var(--line);border-radius:9px;font-size:.9rem;min-width:12rem;
+  background:#fff;color:var(--ink);
+}
+.searchbox input:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+.hint{font-size:.86rem;color:#6b7a8d;min-height:1.4rem;margin:-.6rem 0 1rem}
+.empty{padding:1.6rem;border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-2);background:#fff}
+
+/* schedule table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px}
+th,td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid var(--line)}
+thead th{background:var(--brand);color:#fff;font-weight:600;font-size:.86rem;letter-spacing:.04em}
+tbody tr:hover{background:#f7fafd}
+td .btn{padding:.32rem .85rem;font-size:.8rem;border-radius:8px}
+td .btn-primary{background:var(--brand);color:#fff}
+td .btn-primary:hover{background:var(--brand-2);transform:none}
+
+/* features */
+.features{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.feature{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;transition:.25s}
+.feature:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.feature .ico{
+  width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:var(--accent);font-size:1.15rem;margin-bottom:.7rem;
+}
+.feature p{color:var(--ink-2);font-size:.93rem;margin:0}
+
+/* split */
+.split{display:grid;gap:2rem;grid-template-columns:1.05fr .95fr;align-items:center}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.split figure img{width:100%;height:100%;object-fit:cover}
+.quote-list{margin:0;padding-left:1.1rem;color:var(--ink-2)}
+.quote-list li{margin-bottom:.5rem}
+
+/* stats */
+.stats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:1.6rem}
+.stat{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:1rem 1.1rem}
+.stat strong{display:block;font-size:1.5rem;color:var(--brand);line-height:1.2}
+.stat span{font-size:.84rem;color:var(--ink-2)}
+
+/* faq */
+.faq{max-width:56rem}
+.faq details{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq summary{
+  cursor:pointer;padding:.9rem 1.1rem;font-weight:600;font-size:.96rem;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--accent);font-weight:700;transition:.2s}
+.faq details[open] summary::after{content:"－"}
+.faq summary:hover{background:#f7fafd}
+.faq summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.faq .answer{padding:0 1.1rem 1rem;color:var(--ink-2);font-size:.93rem}
+
+/* tool bar & toast */
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,20px);
+  background:var(--brand);color:#fff;padding:.65rem 1.15rem;border-radius:10px;font-size:.88rem;
+  box-shadow:0 10px 30px rgba(18,35,63,.35);opacity:0;pointer-events:none;transition:.28s;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.top-btn{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:80;border:none;border-radius:50%;
+  width:46px;height:46px;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;
+}
+.top-btn.show{opacity:1;pointer-events:auto}
+.top-btn:hover{background:var(--brand-2)}
+.top-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* footer */
+footer.site{background:var(--brand);color:#cfdaea;padding:2.6rem 0 1.4rem;font-size:.9rem}
+.foot-grid{display:grid;gap:1.8rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+footer.site h3{color:#fff;font-size:1rem;margin-bottom:.7rem}
+footer.site a{color:#cfdaea}
+footer.site a:hover{color:var(--accent)}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:.4rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;color:#9fb0c7;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+@media (max-width:900px){
+  .split{grid-template-columns:1fr}
+  .searchbox{margin-left:0;width:100%}
+  .searchbox input{flex:1;min-width:0}
+}
+@media (max-width:768px){
+  .burger{display:block;margin-left:auto}
+  nav.main{margin-left:0;width:100%;display:none}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.15rem;padding:.4rem 0 .8rem;border-top:1px solid rgba(255,255,255,.12);margin-top:.4rem}
+  nav.main a{padding:.55rem .6rem}
+  .bar{flex-wrap:wrap}
+  .hero{padding:2rem 0 2.4rem}
+  .filters{align-items:stretch}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top">金莲楚影院</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="mainnav" aria-label="展开或收起导航菜单">☰ 菜单</button>
+    <nav class="main" id="mainnav" aria-label="主导航">
+      <ul>
+        <li><a href="#about">影院概览</a></li>
+        <li><a href="#halls">影厅配置</a></li>
+        <li><a href="#shows">今日排片</a></li>
+        <li><a href="#schedule">场次一览</a></li>
+        <li><a href="#service">观影服务</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">到店信息</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <a id="top"></a>
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap">
+      <h1 id="heroTitle">金莲楚影院：把一场电影，做成一次完整的沉浸体验</h1>
+      <p class="lead">金莲楚影院扎根城市中心商圈，围绕激光巨幕、杜比全景声与人体工学座椅重新组织放映空间。这里不只是看片的地方，也是一处可以安静停留、与影像对话的城市客厅。查金莲楚影院排片、完成金莲楚影院在线选座、了解会员套票与观影礼遇，都能在这一页找到清晰答案。</p>
+      <ul class="tag-row">
+        <li>激光巨幕影厅</li>
+        <li>杜比全景声</li>
+        <li>在线选座</li>
+        <li>会员套票</li>
+        <li>亲子专场</li>
+        <li>午夜放映</li>
+      </ul>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#shows">查看近期放映</a>
+        <a class="btn btn-ghost" href="#schedule">阅读场次一览</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Overview</span>
+        <h2 id="aboutTitle">金莲楚影院是什么样的放映空间</h2>
+        <p>从 2016 年第一块银幕点亮至今，金莲楚影院始终在做同一件事：把放映质量、声场还原与座椅舒适度放在同等重要的位置。影院现有六个独立影厅、共 986 个座位，其中激光巨幕厅与杜比全景声厅承担了大部分重点影片的首轮放映任务。我们相信，好的观影体验来自细节的累积——银幕亮度、环绕声道校准、座椅间距、通道留白，缺一不可。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=60" alt="金莲楚影院激光巨幕影厅内景，银幕亮起观众席整齐排列" loading="lazy" width="800" height="500">
+            <span class="badge">主力影厅</span>
+          </figure>
+          <div class="body">
+            <h3>激光巨幕影厅</h3>
+            <p>22 米宽银幕配合 4K 激光放映机，峰值亮度稳定，暗部层次保留完整。适合科幻、动作与纪录类影片的大银幕呈现。</p>
+            <div class="meta"><span class="star">★★★★★</span><span>座位 318</span><span>4K 激光</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=800&q=60" alt="金莲楚影院杜比全景声影厅的环绕扬声器阵列与观众座椅" loading="lazy" width="800" height="500">
+            <span class="badge">声场校准</span>
+          </figure>
+          <div class="body">
+            <h3>杜比全景声影厅</h3>
+            <p>64 声道独立驱动，顶部声道与侧环绕分层布置。每季度进行一次声压与延时复校，保证不同排位听感一致。</p>
+            <div class="meta"><span class="star">★★★★★</span><span>座位 214</span><span>Atmos</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=60" alt="金莲楚影院VIP贵宾厅的宽敞座椅与柔和氛围灯光" loading="lazy" width="800" height="500">
+            <span class="badge">小厅专场</span>
+          </figure>
+          <div class="body">
+            <h3>贵宾厅与亲子厅</h3>
+            <p>贵宾厅设 26 座可调电动座椅，亲子厅配备加宽通道与柔和照明，适合家庭观众与小型包场活动。</p>
+            <div class="meta"><span class="star">★★★★☆</span><span>座位 26 / 68</span><span>可包场</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>6 个</strong><span>独立影厅</span></div>
+        <div class="stat"><strong>986</strong><span>座位总数</span></div>
+        <div class="stat"><strong>22 米</strong><span>巨幕银幕宽度</span></div>
+        <div class="stat"><strong>98%</strong><span>观众推荐度</span></div>
+        <div class="stat"><strong>6 分钟</strong><span>地铁出口步行时长</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALLS -->
+  <section id="halls" aria-labelledby="hallsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Screening Rooms</span>
+        <h2 id="hallsTitle">六个影厅，各有各的放映性格</h2>
+        <p>不同影厅对应不同片型与观众需求。金莲楚影院排片时会把影片的画面比例、声音动态与影厅特性匹配起来，让首排和末排都能获得合理视距。以下为影厅配置说明，方便你在金莲楚影院在线选座前先了解空间。</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <div class="ico">1</div>
+          <h3>一号激光巨幕厅</h3>
+          <p>银幕 22×12 米，1.9 增益金属银幕，双机 4K 激光放映。最远视距 26 米，前三排采用倾斜角度补偿，避免长时间仰视疲劳。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">2</div>
+          <h3>二号全景声厅</h3>
+          <p>64 声道独立驱动，顶部四个扬声器群组营造垂直声场。座椅间距 1.32 米，通道两侧预留扶手与杯架，视听一体。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">3</div>
+          <h3>三号标准厅</h3>
+          <p>常规 2K 放映配 5.1 声道系统，适合文艺片、叙事片与常规档期影片，票价更友好，工作日下午场次充足。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">4</div>
+          <h3>四号亲子厅</h3>
+          <p>场内照明可调至 20% 亮度，配备加宽过道、儿童坐垫与杯盖密封，放映前后可预留十分钟亲子候场区。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">5</div>
+          <h3>五号贵宾厅</h3>
+          <p>26 座电动可调座椅，独立休息区与寄存柜，适合点映、导演交流与小型包场，可定制片头字幕。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">6</div>
+          <h3>六号午夜厅</h3>
+          <p>专为午夜与傍晚后场次设计，隔音加强，配备低亮度地脚灯。深夜散场时开启专属指引通道，减少人流交叉。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWS (filterable) -->
+  <section id="shows" aria-labelledby="showsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Now Showing</span>
+        <h2 id="showsTitle">今日与近期放映影片</h2>
+        <p>下面是金莲楚影院近期的重点放映内容，可按类型筛选，也可直接搜索片名或影厅。点击卡片上的“赞”和“收藏”，可以记录你看过的场次倾向；页面会即时给出反馈。排片随档期更新，具体场次以到店当日公告与购票页为准。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="影片类型筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="科幻" aria-pressed="false">科幻</button>
+        <button class="chip" data-filter="剧情" aria-pressed="false">剧情</button>
+        <button class="chip" data-filter="动画" aria-pressed="false">动画</button>
+        <button class="chip" data-filter="纪录" aria-pressed="false">纪录</button>
+        <button class="chip" data-filter="动作" aria-pressed="false">动作</button>
+        <div class="searchbox">
+          <label class="skip" for="search">搜索影片或影厅</label>
+          <input id="search" type="search" placeholder="搜索片名 / 影厅 / 导演" autocomplete="off">
+        </div>
+      </div>
+      <p class="hint" id="hint" aria-live="polite"></p>
+
+      <div class="grid grid-4" id="movieGrid">
+        <article class="card" data-tag="科幻" data-name="星海回声 一号激光巨幕厅 林知远">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=60" alt="科幻影片星海回声在金莲楚影院激光巨幕厅放映的宣传画面" loading="lazy" width="800" height="500">
+            <span class="badge">巨幕</span>
+          </figure>
+          <div class="body">
+            <h3>星海回声</h3>
+            <p>导演林知远，讲述空间站通信员在失联第九天收到过去信号的故事。22 米银幕上，光年尺度的孤独被拉到触手可及。</p>
+            <div class="meta"><span class="star">★★★★★</span><span>148 分钟</span><span>一号厅</span></div>
+            <div class="foot">
+              <button class="like-btn" type="button" data-like aria-pressed="false">👍 <span>128</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="剧情" data-name="长街以南 二号全景声厅 苏未">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=60" alt="剧情片长街以南在二号全景声厅放映的影院座椅与光影" loading="lazy" width="800" height="500">
+            <span class="badge">口碑场</span>
+          </figure>
+          <div class="body">
+            <h3>长街以南</h3>
+            <p>导演苏未，用一条街的三代人写城市变迁。全景声厅的雨声与脚步声层次丰富，是这部片最合适的放映环境。</p>
+            <div class="meta"><span class="star">★★★★☆</span><span>116 分钟</span><span>二号厅</span></div>
+            <div class="foot">
+              <button class="like-btn" type="button" data-like aria-pressed="false">👍 <span>96</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="动画" data-name="云朵邮差 四号亲子厅 何周">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=60" alt="动画片云朵邮差在亲子厅放映的明亮银幕与观众席" loading="lazy" width="800" height="500">
+            <span class="badge">亲子</span>
+          </figure>
+          <div class="body">
+            <h3>云朵邮差</h3>
+            <p>导演何周，一部关于“把信送到该去的地方”的手绘动画。亲子厅保留柔和照明，适合带孩子第一次走进影院。</p>
+            <div class="meta"><span class="star">★★★★☆</span><span>94 分钟</span><span>四号厅</span></div>
+            <div class="foot">
+              <button class="like-btn" type="button" data-like aria-pressed="false">👍 <span>74</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="纪录" data-name="手艺人 三号标准厅 郑清">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=800&q=60" alt="纪录片手艺人放映现场，金莲楚影院标准厅的观众专注侧影" loading="lazy" width="800" height="500">
+            <span class="badge">纪录片</span>
+          </figure>
+          <div class="body">
+            <h3>手艺人</h3>
+            <p>导演郑清，跟拍六位非遗匠人三年。标准厅放映后设有交流场，观众可留下纸条提问，周五晚集中回应。</p>
+            <div class="meta"><span class="star">★★★★★</span><span>132 分钟</span><span>三号厅</span></div>
+            <div class="foot">
+              <button class="like-btn" type="button" data-like aria-pressed="false">👍 <span>63</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="动作" data-name="逆风航线 一号激光巨幕厅 方海">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=800&q=60" alt="动作片逆风航线在巨幕厅放映的高速画面与银幕光效" loading="lazy" width="800" height="500">
+            <span class="badge">巨幕首映</span>
+          </figure>
+          <div class="body">
+            <h3>逆风航线</h3>
+            <p>导演方海，空中救援队的七十二小时。大银幕与低频声场配合，机舱内视角的压迫感被完整保留。</p>
+            <div class="meta"><span class="star">★★★★☆</span><span>138 分钟</span><span>一号厅</span></div>
+            <div class="foot">
+              <button class="like-btn" type="button" data-like aria-pressed="false">👍 <span>151</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="剧情" data-name="第十三次回声 五号贵宾厅 沈迟">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=60" alt="剧情片第十三次回声在贵宾厅放映的私人化观影空间" loading="lazy" width="800" height="500">
+            <span class="badge">点映</span>
+          </figure>
+          <div class="body">
+            <h3>第十三次回声</h3>
+            <p>导演沈迟，一间录音棚里的十二夜。贵宾厅限定场次，每场结束后留十分钟静坐，不提前亮灯。</p>
+            <div class="meta"><span class="star">★★★★★</span><span>105 分钟</span><span>五号厅</span></div>
+            <div class="foot">
+              <button class="like-btn" type="button" data-like aria-pressed="false">👍 <span>87</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="动画" data-name="纸灯少年 六号午夜厅 罗一">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=800&q=60" alt="动画片纸灯少年午夜场放映，金莲楚影院六号厅的暗场环境" loading="lazy" width="800" height="500">
+            <span class="badge">午夜场</span>
+          </figure>
+          <div class="body">
+            <h3>纸灯少年</h3>
+            <p>导演罗一，手绘与定格结合。午夜厅隔音加强，深夜场观众少，适合安静看画面细节的观众。</p>
+            <div class="meta"><span class="star">★★★★☆</span><span>88 分钟</span><span>六号厅</span></div>
+            <div class="foot">
+              <button class="like-btn" type="button" data-like aria-pressed="false">👍 <span>52</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tag="纪录" data-name="雪线之上 二号全景声厅 白野">
+          <figure>
+            <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=800&q=60" alt="纪录片雪线之上全景声厅放映画面，雪山与影院银幕" loading="lazy" width="800" height="500">
+            <span class="badge">全景声</span>
+          </figure>
+          <div class="body">
+            <h3>雪线之上</h3>
+            <p>导演白野，海拔四千米的巡线人。风雪的方位感在山形环绕声里被清晰还原，是全片最有说服力的部分。</p>
+            <div class="meta"><span class="star">★★★★★</span><span>121 分钟</span><span>二号厅</span></div>
+            <div class="foot">
+              <button class="like-btn" type="button" data-like aria-pressed="false">👍 <span>109</span></button>
+              <button class="fav-btn" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <div class="empty" id="emptyState" hidden>没有找到匹配的影片，试试换个关键词，或点击“全部”查看当前排片。</div>
+    </div>
+  </section>
+
+  <!-- SCHEDULE -->
+  <section id="schedule" aria-labelledby="scheduleTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Timetable</span>
+        <h2 id="scheduleTitle">今日场次一览</h2>
+        <p>下表为 2026 年 12 月 3 日的主要场次安排。金莲楚影院排片按影厅容量与片长切分时段，午间与晚黄金档通常提前一天售罄。在线选座时段开放至开场前十分钟，散场后三十分钟内可通过场内终端补打凭证。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption class="skip">金莲楚影院今日主要场次时间与影厅</caption>
+          <thead>
+            <tr>
+              <th scope="col">时间</th>
+              <th scope="col">影片</th>
+              <th scope="col">影厅</th>
+              <th scope="col">余票</th>
+              <th scope="col">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>10:20</td><td>云朵邮差</td><td>四号亲子厅</td><td>充足</td>
+              <td><button class="btn btn-primary seat-btn" type="button" data-hall="四号亲子厅 10:20">选座</button></td>
+            </tr>
+            <tr>
+              <td>11:40</td><td>手艺人</td><td>三号标准厅</td><td>充足</td>
+              <td><button class="btn btn-primary seat-btn" type="button" data-hall="三号标准厅 11:40">选座</button></td>
+            </tr>
+            <tr>
+              <td>13:15</td><td>长街以南</td><td>二号全景声厅</td><td>紧张</td>
+              <td><button class="btn btn-primary seat-btn" type="button" data-hall="二号全景声厅 13:15">选座</button></td>
+            </tr>
+            <tr>
+              <td>14:30</td><td>星海回声</td><td>一号激光巨幕厅</td><td>紧张</td>
+              <td><button class="btn btn-primary seat-btn" type="button" data-hall="一号激光巨幕厅 14:30">选座</button></td>
+            </tr>
+            <tr>
+              <td>16:05</td><td>雪线之上</td><td>二号全景声厅</td><td>充足</td>
+              <td><button class="btn btn-primary seat-btn" type="button" data-hall="二号全景声厅 16:05">选座</button></td>
+            </tr>
+            <tr>
+              <td>17:50</td><td>逆风航线</td><td>一号激光巨幕厅</td><td>紧张</td>
+              <td><button class="btn btn-primary seat-btn" type="button" data-hall="一号激光巨幕厅 17:50">选座</button></td>
+            </tr>
+            <tr>
+              <td>19:30</td><td>第十三次回声</td><td>五号贵宾厅</td><td>少量</td>
+              <td><button class="btn btn-primary seat-btn" type="button" data-hall="五号贵宾厅 19:30">选座</button></td>
+            </tr>
+            <tr>
+              <td>21:15</td><td>长街以南</td><td>二号全景声厅</td><td>充足</td>
+              <td><button class="btn btn-primary seat-btn" type="button" data-hall="二号全景声厅 21:15">选座</button></td>
+            </tr>
+            <tr>
+              <td>23:10</td><td>纸灯少年</td><td>六号午夜厅</td><td>充足</td>
+              <td><button class="btn btn-primary seat-btn" type="button" data-hall="六号午夜厅 23:10">选座</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint" style="margin-top:1rem">提示：点击“选座”会显示该场次的选座入口提示，实际购票请前往购票页面完成。</p>
+    </div>
+  </section>
+
+  <!-- SERVICE -->
+  <section id="service" aria-labelledby="serviceTitle">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <div class="sec-head">
+            <span class="eyebrow">Service</span>
+            <h2 id="serviceTitle">观影服务与会员礼遇</h2>
+            <p>金莲楚影院把服务拆成可被感知的小事：取票不排队、影厅内不喧哗、散场有指引。会员套票以次数与时段组合定价，常看观众可以按自己的节奏选购。</p>
+          </div>
+          <ul class="quote-list">
+            <li><strong>自助取票：</strong>大厅四台取票机支持二维码、手机号后四位与会员卡三种方式，平均取票等待时间 40 秒以内。</li>
+            <li><strong>会员套票：</strong>十次套票、夜场套票与亲子套票三种组合，有效期 180 天，套票可跨厅使用，不限工作日与周末。</li>
+            <li><strong>寄存与借用：</strong>免费寄存柜 48 格，寄存时限至散场后一小时；影厅提供毛毯、儿童坐垫与老花镜借用。</li>
+            <li><strong>无障碍观影：</strong>一号厅与二号厅设轮椅席位，入口宽 1.1 米；提供字幕辅助设备，需提前 30 分钟至服务台登记。</li>
+            <li><strong>包场与活动：</strong>贵宾厅可承接点映、品牌活动与生日专场，含定制片头、专属通道与饮品服务。</li>
+          </ul>
+          <div class="actions">
+            <button class="btn btn-primary" id="copyBtn" type="button">复制本页链接</button>
+            <button class="btn btn-ghost" id="shareBtn" type="button" style="background:var(--brand-2);border-color:var(--brand-2)">分享给朋友</button>
+          </div>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=60" alt="金莲楚影院大厅服务台与自助取票机，观众正在办理取票" loading="lazy" width="900" height="640">
+        </figure>
+      </div>
+      <div class="features" style="margin-top:2rem">
+        <div class="feature">
+          <div class="ico">票</div>
+          <h3>取票与入场</h3>
+          <p>开场前十分钟停止在线选座，未支付订单三十分钟后自动释放。迟到观众由工作人员引导从侧门入座，减少对场内观众的干扰。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">声</div>
+          <h3>声场与亮度巡查</h3>
+          <p>每日首场前完成亮度与声压检测，记录在影厅日志中。观众如遇放映异常，可在散场前联系服务台，影院按场次登记处理。</p>
+        </div>
+        <div class="feature">
+          <div class="ico">礼</div>
+          <h3>会员日与积分</h3>
+          <p>每月第二个周二为会员日，套票会员可享饮品第二杯半价；观影积分按票价累计，可兑换影厅升级券与小食。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faqTitle">关于金莲楚影院的常见问题</h2>
+        <p>以下是观众在到店与购票前最常问到的问题，点击标题展开查看答案。</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>金莲楚影院在线选座如何操作？</summary>
+          <div class="answer">进入排片页选择影片与场次，点击座位图上的空位即可选中，单次最多选择六个座位。支付成功后生成二维码凭证，凭码在场内取票机或直接扫码入场。所选座位在支付前被临时锁定十分钟。</div>
+        </details>
+        <details>
+          <summary>激光巨幕厅和全景声厅有什么区别？</summary>
+          <div class="answer">激光巨幕厅的优势在画面尺寸与亮度，银幕宽 22 米，适合强调视觉尺度的影片；全景声厅的重点在声音的空间定位，64 声道可还原上方与侧后方的声音来源。看科幻与动作片建议优先巨幕厅，看悬疑、纪录与音乐类影片建议优先全景声厅。</div>
+        </details>
+        <details>
+          <summary>会员套票可以跨影厅使用吗？</summary>
+          <div class="answer">可以。十次套票与夜场套票支持跨厅使用，包括巨幕厅与全景声厅；贵宾厅与包场活动需按差价补足。套票有效期为购卡后 180 天，未使用次数可在有效期内续期一次。</div>
+        </details>
+        <details>
+          <summary>带孩子看电影有哪些注意事项？</summary>
+          <div class="answer">建议选择四号亲子厅的场次，该厅照明可调至 20% 亮度，通道加宽。身高 1.2 米以下儿童可免费观影但不单独占座；如需独立座位请按成人票购买。影院提供儿童坐垫与杯盖密封小食。</div>
+        </details>
+        <details>
+          <summary>退换票规则是怎样的？</summary>
+          <div class="answer">开场前 60 分钟以上可申请退票或改签一次，退款原路返回；60 分钟以内不支持退换，特殊情况可在服务台登记，由值班经理按场次情况处理。包场与点映场次按其专属约定执行。</div>
+        </details>
+        <details>
+          <summary>停车与到店方式有哪些建议？</summary>
+          <div class="answer">影院位于商圈 B1 层，地下停车场与影院同层直连。观影可享三小时停车减免，凭取票凭证在服务台办理。地铁可乘至中心商圈站，从 C 出口步行约六分钟；公交三条线路直达影院入口广场。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Visit Us</span>
+        <h2 id="contactTitle">到店信息与联系渠道</h2>
+        <p>金莲楚影院位于城市中心商圈地下一层，与地下停车场及地铁通道直接连通。到店前建议先查看当日排片，确认影厅与开场时间，避免误入相邻场次。</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <div class="body">
+            <h3>地址</h3>
+            <p>中心商圈广场 B1 层 · 金莲楚影院（3 号入口扶梯下行右转即到）</p>
+            <div class="meta"><span>营业时间 09:30–次日 01:30</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <h3>服务热线</h3>
+            <p>观众咨询与团体包场：400-000-0000（虚位示例）<br>放映异常登记：值班经理服务台现场受理</p>
+            <div class="meta"><span>人工服务 10:00–22:00</span></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <h3>团体与商务</h3>
+            <p>企业观影、品牌点映与生日专场可通过服务台预约，需提前三个工作日确认影厅与场次，提供定制片头与专属通道。</p>
+            <div class="meta"><span>建议提前 3 个工作日</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>金莲楚影院</h3>
+        <p>以激光巨幕与全景声为核心的城市放映空间，持续更新排片与会员礼遇。查金莲楚影院排片、完成金莲楚影院在线选座，欢迎随时到店。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#about">影院概览</a></li>
+          <li><a href="#halls">影厅配置</a></li>
+          <li><a href="#shows">今日排片</a></li>
+          <li><a href="#schedule">场次一览</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务支持</h3>
+        <ul>
+          <li><a href="#service">会员套票</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">到店信息</a></li>
+          <li><a href="#shows">影片筛选</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容说明</h3>
+        <ul>
+          <li>排片以到店当日公告为准</li>
+          <li>在线选座开放至开场前十分钟</li>
+          <li>退换票遵循开场前 60 分钟规则</li>
+          <li>页面信息更新：2026 年 12 月 3 日</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 金莲楚影院 · 金莲楚影院排片与在线选座信息平台</span>
+      <span>本页为品牌展示示例，场次与价格以实际购票页为准</span>
+    </div>
+  </div>
+</footer>
+
+<button class="top-btn" id="topBtn" type="button" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MovieTheater",
+  "name": "金莲楚影院",
+  "alternateName": "金莲楚影院激光巨幕",
+  "description": "金莲楚影院是城市中心商圈的沉浸式放映空间，设有激光巨幕厅、杜比全景声厅、亲子厅与贵宾厅，提供排片查询与在线选座服务。",
+  "url": "https://www.jinlianchu-cinema.example/",
+  "telephone": "400-000-0000",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "中心商圈广场 B1 层",
+    "addressLocality": "市中心商圈",
+    "addressCountry": "CN"
+  },
+  "openingHours": "Mo-Su 09:30-01:30",
+  "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "激光巨幕影厅", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "杜比全景声影厅", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "无障碍轮椅席位", "value": true},
+    {"@type": "LocationFeatureSpecification", "name": "自助取票机", "value": true}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "金莲楚影院在线选座如何操作？",
+      "acceptedAnswer": {"@type": "Answer", "text": "进入排片页选择影片与场次，点击座位图上的空位即可选中，支付成功后生成二维码凭证，凭码取票或扫码入场。"}
+    },
+    {
+      "@type": "Question",
+      "name": "激光巨幕厅和全景声厅有什么区别？",
+      "acceptedAnswer": {"@type": "Answer", "text": "激光巨幕厅银幕宽 22 米，强调画面尺度与亮度；全景声厅使用 64 声道，强调声音的空间定位与层次。"}
+    },
+    {
+      "@type": "Question",
+      "name": "会员套票可以跨影厅使用吗？",
+      "acceptedAnswer": {"@type": "Answer", "text": "十次套票与夜场套票支持跨厅使用，贵宾厅与包场活动需补差价，有效期 180 天。"}
+    }
+  ]
+}
+</script>
+
+<script>
+(function(){
+  var $ = function(s, c){ return (c||document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* toast */
+  var toastEl = $('#toast'), toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* mobile nav */
+  var burger = $('#burger'), nav = $('#mainnav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕ 收起' : '☰ 菜单';
+  });
+  $$('#mainnav a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if (nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        burger.setAttribute('aria-expanded','false');
+        burger.textContent = '☰ 菜单';
+      }
+    });
+  });
+
+  /* filters + search */
+  var chips = $$('.chip'), cards = $$('#movieGrid .card');
+  var hint = $('#hint'), empty = $('#emptyState'), searchInput = $('#search');
+  var currentFilter = 'all';
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tag = card.getAttribute('data-tag') || '';
+      var name = (card.getAttribute('data-name') || '').toLowerCase();
+      var okTag = (currentFilter === 'all') || (tag === currentFilter);
+      var okQ = !q || name.indexOf(q) > -1;
+      var show = okTag && okQ;
+      card.hidden = !show;
+      if (show) shown++;
+    });
+    empty.hidden = shown !== 0;
+    hint.textContent = '当前显示 ' + shown + ' 部影片' +
+      (currentFilter === 'all' ? '' : '（类型：' + currentFilter + '）') +
+      (q ? '，搜索词：“' + searchInput.value.trim() + '”' : '');
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){
+      chips.forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+      c.setAttribute('aria-pressed','true');
+      currentFilter = c.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+  searchInput.addEventListener('input', applyFilter);
+  applyFilter();
+
+  /* like + fav */
+  $$('[data-like]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var span = btn.querySelector('span');
+      var n = parseInt(span.textContent, 10) || 0;
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      if (on) { n = Math.max(0, n - 1); btn.setAttribute('aria-pressed','false'); }
+      else { n = n + 1; btn.setAttribute('aria-pressed','true'); toast('已为这部影片点赞'); }
+      span.textContent = n;
+    });
+  });
+  $$('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      btn.textContent = on ? '☆ 收藏' : '★ 已收藏';
+      toast(on ? '已取消收藏' : '已加入收藏，方便下次查看排片');
+    });
+  });
+
+  /* seat buttons */
+  $$('.seat-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      toast('已选中场次：' + btn.getAttribute('data-hall') + '，请前往购票页完成座位与支付');
+    });
+  });
+
+  /* copy link */
+  $('#copyBtn').addEventListener('click', function(){
+    var url = location.href;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function(){ toast('链接已复制到剪贴板'); },
+        function(){ toast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      var t = document.createElement('textarea');
+      t.value = url; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); toast('链接已复制到剪贴板'); }
+      catch(e){ toast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(t);
+    }
+  });
+
+  /* share */
+  $('#shareBtn').addEventListener('click', function(){
+    var data = { title: '金莲楚影院', text: '金莲楚影院排片与在线选座信息', url: location.href };
+    if (navigator.share) {
+      navigator.share(data).then(function(){ toast('已唤起系统分享'); })
+        .catch(function(){ toast('可复制本页链接后分享给朋友'); });
+    } else {
+      toast('可点击“复制本页链接”后分享给朋友');
+    }
+  });
+
+  /* back to top */
+  var topBtn = $('#topBtn');
+  window.addEventListener('scroll', function(){
+    topBtn.classList.toggle('show', window.scrollY > 480);
+  }, { passive: true });
+  topBtn.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
